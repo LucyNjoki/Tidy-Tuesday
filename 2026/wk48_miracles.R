@@ -210,4 +210,4 @@ final <- p_main / p_strip +
         panel.background = element_rect(fill = BG, colour = NA))
 
 ggsave("wk48-miracles.png", final, device = ragg::agg_png,
-       width = 16, height = 11, units = "in", dpi = 200, bg = BG)
+       width = 14, height = 11, units = "in", dpi = 200, bg = BG)
