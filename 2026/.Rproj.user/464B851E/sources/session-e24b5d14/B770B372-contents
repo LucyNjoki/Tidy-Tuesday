@@ -129,8 +129,29 @@ key <- tibble(v = c(5000, 20000, 80000)) |>
     fill = gap_col(v), lab = paste0(v / 1000, "k")
   )
 
+# a faint paw-print trail walking across the empty space above the map
+paw_rot <- function(x, y, s, id, angle = 0) {
+  a <- angle * pi / 180
+  paw_poly(0, 0, s, id) |>
+    mutate(rx = px * cos(a) - py * sin(a),
+           ry = px * sin(a) + py * cos(a),
+           px = x + rx, py = y + ry)
+}
+
+trail <- tibble(i = 1:14) |>
+  mutate(x = 0.2 + i * 0.85,
+         y = 1.15 + if_else(i %% 2 == 0, 0.3, 0),   # left-right footsteps
+         alpha = 0.04 + i * 0.015)                  # fades in as it walks
+
+trail_shapes <- pmap_dfr(list(trail$x, trail$y, trail$i, trail$alpha),
+                         \(x, y, i, a) paw_rot(x, y, 0.32, paste0("t", i), angle = -80) |>
+                           mutate(alpha = a))
+
 # tile map -------
 p_map <- ggplot() +
+  geom_polygon(data = trail_shapes, aes(px, py, group = group, alpha = alpha),
+               fill = ACCENT) +
+  scale_alpha_identity() +
   # empty cell outlines
   geom_tile(
     data = tiles, aes(cx, cy), width = 0.92, height = 0.92,
@@ -283,7 +304,7 @@ top_row <- paws |>
   theme_void(base_family = FONT) +
   theme(plot.margin = margin(0, 10, 0, 30)))
 
-# assemble ------
+# Combine everything ------
 title_md <- paste0(
   "<span style='font-size:15pt;color:", ACCENT, ";'>**US animal shelters, 2025**</span><br><br>",
   "<span style='font-size:30pt;color:", INK, ";'>**Texas has the biggest no-kill gap in the US**</span>"
