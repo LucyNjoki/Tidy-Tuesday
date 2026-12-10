@@ -2,7 +2,7 @@
 # TidyTuesday 2026 Contribution
 # Week 49: Shelter lifesaving by state in 2025
 # Author: Njoki Njuki
-# Date: 08.12.2026
+# Date: 10.12.2026
 # *************************************************************************** #
 
 # intro ----
@@ -285,8 +285,8 @@ top_row <- paws |>
 
 # assemble ------
 title_md <- paste0(
-  "<span style='font-size:15pt;color:", ACCENT, ";'>**One state, one big gap**</span><br><br>",
-  "<span style='font-size:30pt;color:", INK, ";'>**Texas alone is further from no-kill than 35 states and D.C. combined**</span>"
+  "<span style='font-size:15pt;color:", ACCENT, ";'>**US animal shelters, 2025**</span><br><br>",
+  "<span style='font-size:30pt;color:", INK, ";'>**Texas has the biggest no-kill gap in the US**</span>"
 )
 subtitle_txt <- paste0(
   "The 'no-kill gap' is how many more dogs and cats a state's shelters would have needed to save in 2025 to reach a 90% save rate.\n",
@@ -322,7 +322,7 @@ caption_txt <- paste0(
   theme(plot.background = element_rect(fill = BG, colour = NA))
 )
 
-ggsave("shelter_gap_tidytuesday.png", final,
+ggsave("wk49-shelter_gap_tidytuesday.png", final,
   device = ragg::agg_png,
   width = 16, height = 10.6, units = "in", dpi = 200, bg = BG
 )
