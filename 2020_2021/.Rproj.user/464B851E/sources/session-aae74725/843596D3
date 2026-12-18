@@ -1,0 +1,26 @@
+{
+    "id": "843596D3",
+    "path": "~/GitHub/Tidy-Tuesday/2020_2021/src/2020_wk25_census_black_population.R",
+    "project_path": "src/2020_wk25_census_black_population.R",
+    "type": "r_source",
+    "hash": "0",
+    "contents": "",
+    "dirty": false,
+    "created": 1797585459871.0,
+    "source_on_save": false,
+    "relative_order": 2,
+    "properties": {
+        "source_window_id": "",
+        "Source": "Source",
+        "cursorPosition": "61,0",
+        "scrollLine": "32"
+    },
+    "folds": "",
+    "lastKnownWriteTime": 1797580349,
+    "encoding": "UTF-8",
+    "collab_server": "",
+    "source_window": "",
+    "last_content_update": 1797580349,
+    "read_only": false,
+    "read_only_alternatives": []
+}

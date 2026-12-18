@@ -59,5 +59,6 @@ p2 <- ggplot(firsts, aes(x = year, fill = category)) +
 p2
 # Save
 ggsave(here::here("output", "2020_wk24_African-Americans_achiev.png"), p2,
-       width = 9, height = 5, dpi = 300)
+       width = 9, height = 5, dpi = 300,
+       bg = "white")
 
